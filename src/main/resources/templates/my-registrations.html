@@ -1,0 +1,14 @@
+<!-- layout: layout.html -->
+<div th:fragment="body">
+  <h2>All Registrations</h2>
+  <table class="table">
+    <thead><tr><th>Event</th><th>Name</th><th>Email</th></tr></thead>
+    <tbody>
+      <tr th:each="r : ${regs}">
+        <td th:text="${r.event != null ? r.event.title : '—'}"></td>
+        <td th:text="${r.attendeeName}"></td>
+        <td th:text="${r.email}"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

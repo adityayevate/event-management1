@@ -1,0 +1,26 @@
+<!-- layout: layout.html -->
+<div th:fragment="body">
+  <h2 th:text="${event.title}">Event Title</h2>
+  <p><strong>Date & Time:</strong> <span th:text="${event.dateTime}"></span></p>
+  <p th:text="${event.description}">Description</p>
+
+  <hr/>
+  <h4>Register</h4>
+  <form th:action="@{|/events/${event.id}/register|}" method="post">
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input type="text" class="form-control" name="attendeeName" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" name="email" required />
+    </div>
+    <button class="btn btn-success" type="submit">Register</button>
+  </form>
+
+  <hr/>
+  <h4>Registrations</h4>
+  <ul class="list-group">
+    <li class="list-group-item" th:each="r : ${registrations}" th:text="${r.attendeeName + ' (' + r.email + ')'}">Reg</li>
+  </ul>
+</div>
